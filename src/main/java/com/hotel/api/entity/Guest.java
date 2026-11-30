@@ -2,27 +2,38 @@ package com.hotel.api.entity;
 
 import jakarta.persistence.*;
 
+/**
+ * Entidad JPA que representa la tabla "guests" (huéspedes / clientes del hotel).
+ */
 @Entity
 @Table(name = "guests")
 public class Guest {
 
+    // Clave primaria autoincremental.
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    // Nombre: obligatorio, máximo 80 caracteres.
     @Column(nullable = false, length = 80)
     private String firstName;
 
+    // Apellido: obligatorio, máximo 80 caracteres.
     @Column(nullable = false, length = 80)
     private String lastName;
 
+    // Email: obligatorio, único (no se repite entre huéspedes), máximo 120.
     @Column(nullable = false, unique = true, length = 120)
     private String email;
 
+    // Teléfono: obligatorio, máximo 20 caracteres.
     @Column(nullable = false, length = 20)
     private String phone;
 
+    // Constructor vacío requerido por JPA.
     public Guest() {}
+
+    // ---- Getters y setters ----
 
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }

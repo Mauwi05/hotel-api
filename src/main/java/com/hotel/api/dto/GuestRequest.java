@@ -3,6 +3,11 @@ package com.hotel.api.dto;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 
+/**
+ * DTO de entrada para crear o actualizar un huésped.
+ * Las anotaciones de validación se ejecutan cuando el controlador recibe
+ * el objeto con @Valid; si fallan, se responde 400 con los detalles.
+ */
 public record GuestRequest(
         @NotBlank(message = "First name is required")
         String firstName,

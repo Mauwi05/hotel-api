@@ -1,37 +1,77 @@
+// ============================================================================
+// build.gradle  ->  Archivo de construcción de Gradle.
+// Aquí se declaran los plugins, la versión de Java y las dependencias (librerías)
+// que usa el proyecto. Gradle lo lee para compilar y ejecutar la aplicación.
+// ============================================================================
+
 plugins {
-	id 'java'
-	id 'org.springframework.boot' version '4.1.3'
-	id 'io.spring.dependency-management' version '1.1.7'
+    // Plugin base de Java: agrega tareas como compileJava, test, jar, etc.
+    id 'java'
+
+    // Plugin de Spring Boot: agrega la tarea bootRun (ejecutar la app),
+    // bootJar (crear el .jar ejecutable) y la gestión de versiones de Spring.
+    id 'org.springframework.boot' version '4.1.3'
+
+    // Plugin que toma las versiones compatibles de las dependencias desde el
+    // "BOM" de Spring Boot, así no hay que poner versión a cada librería.
+    id 'io.spring.dependency-management' version '1.1.7'
 }
 
+// Coordenadas del proyecto (equivalentes a groupId/version de Maven).
 group = 'com.hotel'
 version = '0.0.1-SNAPSHOT'
 
 java {
-	toolchain {
-		languageVersion = JavaLanguageVersion.of(25)
-	}
+    toolchain {
+        // Le dice a Gradle que compile y ejecute con Java 25.
+        languageVersion = JavaLanguageVersion.of(25)
+    }
 }
 
 repositories {
-	mavenCentral()
+    // De dónde se descargan las dependencias.
+    mavenCentral()
 }
 
 dependencies {
-	implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
-	implementation 'org.springframework.boot:spring-boot-starter-validation'
-	implementation 'org.springframework.boot:spring-boot-starter-webmvc'
-	implementation 'org.springframework.boot:spring-boot-starter-security'
-	implementation 'io.jsonwebtoken:jjwt-api:0.12.6'
-	runtimeOnly 'io.jsonwebtoken:jjwt-impl:0.12.6'
-	runtimeOnly 'io.jsonwebtoken:jjwt-jackson:0.12.6'
-	runtimeOnly 'org.postgresql:postgresql'
-	testImplementation 'org.springframework.boot:spring-boot-starter-data-jpa-test'
-	testImplementation 'org.springframework.boot:spring-boot-starter-validation-test'
-	testImplementation 'org.springframework.boot:spring-boot-starter-webmvc-test'
-	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+    // ---- Dependencias de la aplicación ----
+
+    // Spring Data JPA: permite mapear clases Java a tablas y usar repositorios
+    // (save, findAll, findById, delete...) sin escribir SQL.
+    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+
+    // Bean Validation: habilita @NotNull, @NotBlank, @Email, @Positive, @Valid...
+    implementation 'org.springframework.boot:spring-boot-starter-validation'
+
+    // Spring Web MVC: crea el servidor web y las anotaciones REST
+    // (@RestController, @GetMapping, @PostMapping, etc.).
+    implementation 'org.springframework.boot:spring-boot-starter-webmvc'
+
+    // Spring Security: login, filtros, autenticación y autorización.
+    implementation 'org.springframework.boot:spring-boot-starter-security'
+
+    // Springdoc (OpenAPI/Swagger): genera la documentación interactiva
+    // de la API (anotaciones @Operation, @ApiResponse, @Tag...).
+    implementation 'org.springdoc:springdoc-openapi-starter-webmvc-ui:3.2.1'
+
+    // JJWT: librería para crear y validar tokens JWT.
+    // jjwt-api se usa al compilar; impl y jackson solo se necesitan en tiempo
+    // de ejecución (runtimeOnly).
+    implementation 'io.jsonwebtoken:jjwt-api:0.12.6'
+    runtimeOnly 'io.jsonwebtoken:jjwt-impl:0.12.6'
+    runtimeOnly 'io.jsonwebtoken:jjwt-jackson:0.12.6'
+
+    // Driver JDBC de PostgreSQL: permite conectarse a la base de datos PostgreSQL.
+    runtimeOnly 'org.postgresql:postgresql'
+
+    // ---- Dependencias solo para pruebas (test) ----
+    testImplementation 'org.springframework.boot:spring-boot-starter-data-jpa-test'
+    testImplementation 'org.springframework.boot:spring-boot-starter-validation-test'
+    testImplementation 'org.springframework.boot:spring-boot-starter-webmvc-test'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 }
 
 tasks.named('test') {
-	useJUnitPlatform()
+    // Le indica a Gradle que use JUnit 5 (JUnit Platform) para ejecutar tests.
+    useJUnitPlatform()
 }
