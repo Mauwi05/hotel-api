@@ -82,10 +82,10 @@ public class GuestController {
                                     name = "New Guest",
                                     value = """
                                             {
-                                              "firstName": "Carlos",
-                                              "lastName": "Mendoza",
-                                              "email": "carlos.mendoza@example.com",
-                                              "phone": "9991234567"
+                                              "firstName": "Mauricio",
+                                              "lastName": "Martinez",
+                                              "email": "mauricio05@gmail.com",
+                                              "phone": "9993386267"
                                             }
                                             """
                             )
@@ -117,10 +117,10 @@ public class GuestController {
                                     name = "Update Guest",
                                     value = """
                                             {
-                                              "firstName": "Carlos Alberto",
-                                              "lastName": "Mendoza",
-                                              "email": "carlos.mendoza@example.com",
-                                              "phone": "9997654321"
+                                              "firstName": "Mauricio Julian",
+                                              "lastName": "Martinez Rodriguez",
+                                              "email": "mauricio05@gmail.com",
+                                              "phone": "9993386267"
                                             }
                                             """
                             )
